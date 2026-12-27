@@ -8,7 +8,7 @@ function App() {
   return (
     <div>
       <h1>{nombre}</h1>
-      <p>Reserva tu cita</p>
+      <p className=''>Reserva tu cita</p>
       <Servicio nombre="Corte de Cabello" precio={20} />
       <Servicio nombre="Afeitado" precio={15} />
     </div>

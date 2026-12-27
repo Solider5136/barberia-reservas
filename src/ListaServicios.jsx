@@ -25,7 +25,9 @@ const ListaServicios = () => {
       <ul>
         {servicios.map((servicio) => (
           <li key={servicio.id}>
-            {servicio.nombre} - S/ {servicio.precio}
+            <p className="text-center text-amber-200">
+              {servicio.nombre} - S/ {servicio.precio}
+            </p>
           </li>
         ))}
       </ul>
