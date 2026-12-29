@@ -7,6 +7,7 @@ import Extras from "./Extras";
 import Paquetes from "./Paquetes";
 import Comentarios from "./Comentarios";
 import Nosotros from "./Nosotros";
+import Aparece from "./Apararece";
 
 const servicios = [
   {
@@ -49,13 +50,18 @@ const App = () => {
     localStorage.setItem("reservas", JSON.stringify(reservas));
   }, [reservas]);
 
-  useEffect(() => {
-    if (elegido) document.getElementById("reserva")?.scrollIntoView();
-  }, [elegido]);
+  const elegir = (nombre) => {
+    setElegido(nombre);
+    const reducir = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    document.getElementById("reserva").scrollIntoView({
+      behavior: reducir ? "auto" : "smooth",
+    });
+  };
 
   const guardar = (nueva) =>
     setReservas([...reservas, { id: Date.now(), ...nueva }]);
-  const cancelar = (id) => setReservas(reservas.filter((r) => r.id !== id));
 
   return (
     <div className="min-h-screen bg-zinc-950 px-4 text-zinc-100">
@@ -112,18 +118,19 @@ const App = () => {
             </h2>
           </div>
           <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
-            {servicios.map((s) => (
-              <Servicio
-                key={s.nombre}
-                {...s}
-                activo={elegido === s.nombre}
-                onElegir={() => setElegido(s.nombre)}
-              />
+            {servicios.map((s, i) => (
+              <Aparece key={s.nombre} orden={i}>
+                <Servicio
+                  {...s}
+                  activo={elegido === s.nombre}
+                  onElegir={() => elegir(s.nombre)}
+                />
+              </Aparece>
             ))}
           </div>
         </section>
 
-        <Paquetes onElegir={setElegido} />
+        <Paquetes onElegir={elegir} />
 
         <div id="reserva" className="scroll-mt-24">
           {elegido && (
